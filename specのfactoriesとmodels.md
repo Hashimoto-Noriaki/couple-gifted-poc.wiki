@@ -24,3 +24,27 @@
                            
   ```spec/factories/spots.rb```  →  ```テストデータの作り方を定義```
   ```spec/models/spot_spec.rb``` →  ```そのデータを使ってモデルをテスト```
+
+## FactoryBotとは？                                                                            
+⏺ ***テスト用のデータを簡単に作るためのgem***です。                               
+                           
+  FactoryBot がない場合：
+```rb                                                  
+  user = User.create!(
+    email: "test@example.com",                                              
+    password: "password123",  
+    nickname: "テスト",     
+    gender: "male",    
+    relationship_status: "dating"                                           
+  )
+```                            
+  毎回全カラムを書く必要があります。                                        
+                           
+  FactoryBot がある場合：
+```rb                                                   
+  user = create(:user)
+```
+1行で済みます。 ファクトリーに「デフォルト値」を定義しておくことで、テストで必要な部分だけ上書きできます。                                                          
+```rb                                                                        
+  create(:user, email: "custom@example.com")  # emailだけ変える 
+```
